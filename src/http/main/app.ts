@@ -44,7 +44,14 @@ export class App {
         )
         this.app.use(
             cors({
-                origin: config.SERVER.BASEPATH == '/api' ? config.ALLOW_DOMAINS : '*',
+                origin:
+                    config.SERVER.BASEPATH === '/api'
+                        ? Array.isArray(config.ALLOW_DOMAINS)
+                            ? config.ALLOW_DOMAINS.filter(
+                                  (domain): domain is string => typeof domain === 'string'
+                              )
+                            : config.ALLOW_DOMAINS
+                        : '*',
             })
         )
     }

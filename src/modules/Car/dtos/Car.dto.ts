@@ -18,5 +18,6 @@ export interface ImportCarResult {
     totalRecords: number
     importedRecords: Car[]
     duplicateRecords: number
+    skippedRecords: number  
     errorRecords: number
 }

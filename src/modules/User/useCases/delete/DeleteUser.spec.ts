@@ -1,4 +1,4 @@
-import { faker } from '@faker-js/faker/.'
+import { faker } from '@faker-js/faker'
 import { DataSource } from 'typeorm'
 import AppError from '../../../../http/error/AppError'
 import { createTestDatabase } from '../../../../shared/infra/typeorm/database/DataBaseTestes'
