@@ -13,13 +13,21 @@ export class FindCarModelService {
         let carsModels: CarModel[] = []
 
         if (id) {
-            carsModels.push(await this.carModelRepository.findById(id))
+            const carModel = await this.carModelRepository.findById(id)
+
+            if (carModel) {
+                carsModels.push(carModel)
+            }
         } else if (description && carId) {
             carsModels.push(
                 await this.carModelRepository.findByCarIdAndDescription(description, carId)
             )
         } else if (description) {
-            carsModels.push(await this.carModelRepository.findByDescription(description))
+            const carModel = await this.carModelRepository.findByDescription(description)
+
+            if (carModel) {
+                carsModels.push(carModel)
+            }
         } else if (carId) {
             carsModels = await this.carModelRepository.findByCarId(carId)
         } else {

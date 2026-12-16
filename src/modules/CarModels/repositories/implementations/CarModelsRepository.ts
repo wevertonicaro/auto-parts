@@ -21,12 +21,12 @@ export class CarModelsRepository implements ICarModelRepository {
         return await this.repository.find()
     }
 
-    async findById(id: number): Promise<CarModel> {
+    async findById(id: number): Promise<CarModel | null> {
         const carModel = await this.repository.findOneBy({ id })
         return carModel
     }
 
-    async findByDescription(description: string): Promise<CarModel> {
+    async findByDescription(description: string): Promise<CarModel | null> {
         const carModel = await this.repository.findOneBy({ description })
         return carModel
     }
@@ -37,10 +37,14 @@ export class CarModelsRepository implements ICarModelRepository {
     }
 
     async findByCarIdAndDescription(description: string, carId: number): Promise<CarModel> {
-        return await this.repository.findOneBy({ description, carId })
+        const carModel = await this.repository.findOneBy({ description, carId })
+        if (!carModel) {
+            throw new AppError('Modelo do veículo não encontrado.')
+        }
+        return carModel
     }
 
-    async update(id: number, data: IUpdateCarModelDto): Promise<CarModel> {
+    async update(id: number, data: IUpdateCarModelDto): Promise<CarModel | null> {
         const updateResult = await this.repository.update(id, data)
         if (updateResult.raw.affectedRows < 0) {
             throw new AppError('Atualização não efetuada')

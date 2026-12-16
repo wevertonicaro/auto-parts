@@ -9,6 +9,7 @@ export class ImportCarListController {
 
         if (!file) {
             response.status(400).json({ error: 'Nenhum arquivo enviado para importação.' })
+            return
         }
 
         try {
